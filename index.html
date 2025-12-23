@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công Thức Tăng Trưởng Bền Vững - EduBoss</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- 1. FONT MONTSERRAT -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* 4. MÃ MÀU VÀNG KIM CHUẨN */
+            --gold-1: #BF953F;
+            --gold-2: #FCF6BA; /* Highlight */
+            --gold-3: #B38728; /* Shadow */
+            --gold-4: #FBF5B7;
+            --bg-dark: #050505;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000000;
+            color: #E0E0E0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Background Gradient: Black to Charcoal */
+        .bg-deep-gradient {
+            background: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #000000 100%);
+        }
+
+        /* --- HIỆU ỨNG VÀNG KIM LOẠI (METALLIC GOLD) --- */
+        
+        /* Áp dụng cho Text (Tiêu đề, Số đếm) */
+        .text-gold-metallic {
+            background: linear-gradient(
+                to right, 
+                var(--gold-1) 0%, 
+                var(--gold-2) 20%, 
+                var(--gold-3) 40%, 
+                var(--gold-4) 60%, 
+                var(--gold-1) 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800; 
+            animation: shine 4s linear infinite; 
+        }
+
+        /* Áp dụng cho Nút bấm (CTA) */
+        .btn-gold-metallic {
+            background: linear-gradient(
+                90deg, 
+                var(--gold-1) 0%, 
+                var(--gold-4) 30%, 
+                var(--gold-3) 60%, 
+                var(--gold-1) 100%
+            );
+            background-size: 200% auto;
+            color: #000;
+            font-weight: 800;
+            text-transform: uppercase;
+            border: none;
+            box-shadow: 0 0 20px rgba(191, 149, 63, 0.4); 
+            transition: 0.5s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none; /* Bỏ gạch chân link */
+        }
+        .btn-gold-metallic:hover {
+            background-position: right center; 
+            box-shadow: 0 0 30px rgba(252, 246, 186, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        /* Áp dụng cho Icon */
+        .icon-gold {
+            background: linear-gradient(135deg, var(--gold-2), var(--gold-1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 5px rgba(191, 149, 63, 0.3));
+        }
+
+        /* Áp dụng cho Viền (Border) - Chỉ dùng khi cần nhấn mạnh */
+        .border-gold-metallic {
+            border: 1px solid transparent;
+            position: relative;
+            background: linear-gradient(#0f0f0f, #0f0f0f) padding-box,
+                        linear-gradient(45deg, var(--gold-1), var(--gold-2), var(--gold-3)) border-box;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Red Light Glow Effect */
+        .text-glow-red {
+            text-shadow: 0 0 15px rgba(220, 38, 38, 0.6); 
+        }
+
+        /* Custom Card Styles for Traps */
+        .compact-card {
+            background: #0f0f0f;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .compact-card:hover {
+            background: #151515;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            border-color: var(--gold-1);
+        }
+
+        /* --- MODERN SOLUTION CARD STYLE (UPDATED) --- */
+        .solution-card {
+            position: relative;
+            padding: 2.5rem 2rem 2rem 2rem; /* Adjusted padding */
+            background: rgba(20, 20, 20, 0.4); 
+            border-radius: 1rem;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(191, 149, 63, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: linear-gradient(to bottom, var(--gold-2), var(--gold-3));
+            opacity: 0.3;
+            transition: width 0.4s ease, opacity 0.4s ease;
+        }
+
+        .solution-card:hover {
+            background: linear-gradient(145deg, rgba(30, 30, 30, 0.9), rgba(10, 10, 10, 0.95));
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+            border-color: rgba(191, 149, 63, 0.3);
+        }
+
+        .solution-card:hover::before {
+            width: 6px;
+            opacity: 1;
+        }
+
+        /* Cập nhật: Số nền nổi hơn, không bị chìm quá */
+        .solution-number {
+            position: absolute;
+            top: -0.5rem;
+            right: 0.5rem;
+            font-size: 6rem;
+            font-weight: 900;
+            color: rgba(191, 149, 63, 0.15); 
+            line-height: 1;
+            transition: all 0.5s ease;
+            z-index: 0;
+            pointer-events: none;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: -5px;
+        }
+
+        .solution-card:hover .solution-number {
+            color: rgba(191, 149, 63, 0.25);
+            transform: scale(1.1) rotate(-5deg);
+            right: 1rem;
+        }
+
+        .solution-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Outcome Card Style */
+        .outcome-card {
+            background: linear-gradient(145deg, #111111, #0a0a0a);
+            border: 1px solid rgba(191, 149, 63, 0.15);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+        .outcome-card:hover {
+            border-color: var(--gold-2);
+            box-shadow: 0 0 25px rgba(191, 149, 63, 0.15);
+        }
+
+        /* Utility */
+        .z-content { position: relative; z-index: 10; }
+        .overlay-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.03;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-[#E0E0E0]">
+
+    <!-- Sticky Header -->
+    <header class="fixed top-0 w-full z-50 bg-black/95 backdrop-blur-md border-b border-white/5 h-16 flex items-center shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="block hover:opacity-90 transition-opacity">
+                <!-- Logo Placeholer or Actual Image -->
+                <div class="flex items-center gap-2">
+                     <img src="https://eduboss.vn/wp-content/uploads/2023/06/boss-trang.png" alt="EduBoss Logo" class="h-8 md:h-10 w-auto object-contain">
+                </div>
+            </a>
+            <!-- NÚT HEADER TRỎ VỀ LINK GOOGLE FORM -->
+            <a href="https://forms.gle/33omsLBLouF4M7DJ7" target="_blank" class="btn-gold-metallic px-6 py-2 rounded-full text-xs md:text-sm tracking-wide shadow-md">Đăng Ký Ngay</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-36 pb-20 overflow-hidden bg-deep-gradient">
+        <div class="overlay-bg"></div>
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#BF953F] opacity-10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="container mx-auto px-4 text-center z-content">
+            <div class="inline-block border border-red-500/50 bg-red-900/10 px-4 py-1.5 rounded-full mb-8 backdrop-blur-sm">
+                <span class="text-red-500 font-bold text-xs md:text-sm uppercase tracking-widest animate-pulse">
+                    <i class="fas fa-fire mr-2"></i>Đừng chấp nhận "Sống Cầm Cự"
+                </span>
+            </div>
+            
+            <!-- ĐÃ SỬA: Dùng &nbsp; để giữ chữ "Thời Đại" luôn dính liền -->
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight uppercase">
+                <span class="text-gold-metallic">Công Thức Tăng Trưởng</span> <br>
+                <span class="text-white">Bền Vững Trong Mọi Thời&nbsp;Đại</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-[#E0E0E0] font-medium max-w-4xl mx-auto mb-10 leading-relaxed">
+                Trại huấn luyện kinh doanh đột phá <br class="md:hidden">
+                <span class="text-gold-metallic block md:inline mt-2 md:mt-0">- Chấm dứt sự kiệt sức và bắt đầu bứt phá ngay hôm nay!</span>
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4 text-sm font-bold text-[#E0E0E0] mb-12">
+                <div class="border-gold-metallic flex items-center justify-center bg-[#1A1A1A] px-6 py-3 rounded-lg transition-colors">
+                    <i class="far fa-calendar-alt icon-gold mr-2 text-lg"></i> 08 – 09/01/2026
+                </div>
+                <div class="border-gold-metallic flex items-center justify-center bg-[#1A1A1A] px-6 py-3 rounded-lg transition-colors">
+                    <i class="fas fa-map-marker-alt icon-gold mr-2 text-lg"></i> Hà Nội
+                </div>
+            </div>
+
+            <!-- NÚT HERO TRỎ VỀ LINK GOOGLE FORM -->
+            <a href="https://forms.gle/33omsLBLouF4M7DJ7" target="_blank" class="inline-flex items-center justify-center btn-gold-metallic px-10 py-5 rounded-full text-base md:text-lg w-full md:w-auto transform hover:-translate-y-1">
+                Đăng Ký Giữ Chỗ Ngay <i class="fas fa-arrow-right ml-3"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- SECTION 1: 6 CÁI BẪY -->
+    <section class="py-16 bg-[#050505] border-t border-white/5 relative">
+        <div class="container mx-auto px-4 z-content">
+            <h2 class="text-2xl md:text-4xl font-bold text-center mb-4 uppercase text-white">
+                Hầu hết chúng ta mắc kẹt trong <br>
+                <span class="text-red-600 text-glow-red mt-3 block text-4xl md:text-5xl font-black">6 Cái Bẫy Kinh Điển Này</span>
+            </h2>
+            <p class="text-center text-gray-400 text-sm md:text-base mb-12 max-w-2xl mx-auto italic">Bạn có thấy hình bóng doanh nghiệp mình trong những "nỗi đau" dưới đây không?</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Trap 1 -->
+                <div class="compact-card p-6 rounded-xl group">
+                    <div class="flex items-start">
+                        <div class="text-red-600 text-3xl mr-4 group-hover:scale-110 transition-transform"><i class="fas fa-chart-line transform rotate-180"></i></div>
+                        <div>
+                            <h3 class="text-gold-metallic font-bold text-lg mb-2">1. Lợi Nhuận Mỏng</h3>
+                            <!-- Sửa: lỗ âm&nbsp;thầm -->
+                            <p class="text-sm text-[#E0E0E0] text-justify leading-relaxed">Doanh thu có nhưng bị bào mòn sạch bởi chi phí vận hành. Kinh doanh chỉ là "lấy công làm lời" hoặc lỗ âm&nbsp;thầm.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Trap 2 -->
+                <div class="compact-card p-6 rounded-xl group">
+                    <div class="flex items-start">
+                        <div class="text-red-600 text-3xl mr-4 group-hover:scale-110 transition-transform"><i class="fas fa-user-clock"></i></div>
+                        <div>
+                            <h3 class="text-gold-metallic font-bold text-lg mb-2">2. Bẫy "CEO Bận Rộn"</h3>
+                            <!-- Sửa: chính doanh&nbsp;nghiệp -->
+                            <p class="text-sm text-[#E0E0E0] text-justify leading-relaxed">Bạn là người giỏi nhất và kiệt sức nhất. Vắng bạn 1 tuần là hệ thống rối loạn. Bạn bị kẹt trong chính doanh&nbsp;nghiệp.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Trap 3 -->
+                <div class="compact-card p-6 rounded-xl group">
+                    <div class="flex items-start">
+                        <div class="text-red-600 text-3xl mr-4 group-hover:scale-110 transition-transform"><i class="fas fa-sync-alt"></i></div>
+                        <div>
+                            <h3 class="text-gold-metallic font-bold text-lg mb-2">3. Thay Đổi Vô Nghĩa</h3>
+                            <!-- Sửa: tầm&nbsp;nhìn -->
+                            <p class="text-sm text-[#E0E0E0] text-justify leading-relaxed">Thử vô số chiến lược nhưng chỉ giúp "duy trì" chứ không bứt phá. Doanh nghiệp chỉ cầm cự không có tầm&nbsp;nhìn.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Trap 4 -->
+                <div class="compact-card p-6 rounded-xl group">
+                    <div class="flex items-start">
+                        <div class="text-red-600 text-3xl mr-4 group-hover:scale-110 transition-transform"><i class="fas fa-users-slash"></i></div>
+                        <div>
+                            <h3 class="text-gold-metallic font-bold text-lg mb-2">4. Thất Bại Đội Ngũ</h3>
+                            <!-- Sửa: cá nhân&nbsp;bạn -->
+                            <p class="text-sm text-[#E0E0E0] text-justify leading-relaxed">Tuyển dụng tốn kém, nhân sự thiếu tự chủ. Việc bán hàng trở thành gánh nặng của riêng cá nhân&nbsp;bạn.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Trap 5 -->
+                <div class="compact-card p-6 rounded-xl group">
+                    <div class="flex items-start">
+                        <div class="text-red-600 text-3xl mr-4 group-hover:scale-110 transition-transform"><i class="fas fa-expand-arrows-alt"></i></div>
+                        <div>
+                            <h3 class="text-gold-metallic font-bold text-lg mb-2">5. Thiếu Mở Rộng</h3>
+                            <!-- Sửa: ra thị&nbsp;trường -->
+                            <p class="text-sm text-[#E0E0E0] text-justify leading-relaxed">Loay hoay săn đuổi khách hàng mới. Không thể mở rộng thị phần bền vững hay đưa sản phẩm đột phá ra thị&nbsp;trường.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Trap 6 -->
+                <div class="compact-card p-6 rounded-xl group">
+                    <div class="flex items-start">
+                        <div class="text-red-600 text-3xl mr-4 group-hover:scale-110 transition-transform"><i class="fas fa-cloud-showers-heavy"></i></div>
+                        <div>
+                            <h3 class="text-gold-metallic font-bold text-lg mb-2">6. Tương Lai Bất An</h3>
+                            <!-- Sửa: mờ&nbsp;mịt -->
+                            <p class="text-sm text-[#E0E0E0] text-justify leading-relaxed">Không có bản đồ kinh doanh bài bản. Chỉ phản ứng với thị trường chứ không dẫn dắt. Tương lai mờ&nbsp;mịt.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: GIẢI PHÁP -->
+    <section class="py-20 bg-deep-gradient relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#BF953F] opacity-5 rounded-full blur-[100px] pointer-events-none translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#BF953F] opacity-5 rounded-full blur-[80px] pointer-events-none -translate-x-1/2 translate-y-1/2"></div>
+
+        <div class="container mx-auto px-4 z-content">
+            <div class="flex flex-col lg:flex-row items-end justify-between mb-16">
+                <div class="lg:w-2/3">
+                    <!-- ĐÃ SỬA: Dùng &nbsp; để giữ chữ "Huấn Luyện" luôn dính liền -->
+                    <h2 class="text-xl md:text-3xl font-black uppercase text-white mb-4 leading-tight">
+                        GIẢI PHÁP ĐỘT PHÁ TỪ <br> <span class="text-gold-metallic text-3xl md:text-5xl">CHƯƠNG TRÌNH HUẤN&nbsp;LUYỆN</span>
+                    </h2>
+                    <p class="text-[#E0E0E0] text-base md:text-lg border-l-4 border-[#BF953F] pl-4 italic">
+                        "Trại Huấn Luyện Kinh Doanh Đột Phá không phải là lý thuyết suông, mà là nơi bạn tiếp nhận và thực hành ngay những chiến lược đã được kiểm chứng để giải quyết triệt để 6 nỗi đau trên."
+                    </p>
+                </div>
+                <div class="lg:w-1/3 text-right hidden lg:block">
+                    <div class="text-8xl font-black text-[#0f0f0f]" style="text-shadow: -1px -1px 0 var(--gold-1), 1px 1px 0 var(--gold-3); opacity: 0.8;">
+                        2 NGÀY
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRID GIẢI PHÁP -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Solution 1: Công thức Tăng trưởng -->
+                <div class="solution-card group">
+                    <div class="solution-number">01</div>
+                    <div class="solution-content">
+                        <div class="mb-4 text-3xl icon-gold"><i class="fas fa-chart-line"></i></div>
+                        <h4 class="text-white font-bold text-xl uppercase mb-3 group-hover:text-gold-metallic transition-colors">Công thức Tăng trưởng Doanh nghiệp</h4>
+                        <!-- Sửa: một cách bền&nbsp;vững -->
+                        <p class="text-[#E0E0E0] text-sm leading-relaxed mb-2 text-justify">
+                            Nắm vững <strong class="text-gold-metallic">Công thức tăng trưởng</strong> doanh nghiệp và Chiến lược mở rộng thị phần để Ra tăng doanh số (<strong class="text-gold-metallic">Bùng nổ doanh số</strong>) một cách bền&nbsp;vững.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Solution 2: Tối ưu Lợi nhuận -->
+                <div class="solution-card group">
+                    <div class="solution-number">02</div>
+                    <div class="solution-content">
+                        <div class="mb-4 text-3xl icon-gold"><i class="fas fa-coins"></i></div>
+                        <h4 class="text-white font-bold text-xl uppercase mb-3 group-hover:text-gold-metallic transition-colors">Tối ưu Lợi nhuận</h4>
+                        <!-- Sửa: vận hành tinh&nbsp;gọn -->
+                        <p class="text-[#E0E0E0] text-sm leading-relaxed mb-2 text-justify">
+                            Học cách <strong class="text-gold-metallic">Giảm chi phí</strong> và Tối ưu lợi nhuận (<strong class="text-gold-metallic">Tối đa hóa lợi nhuận</strong>) bằng các công cụ và hệ thống vận hành tinh&nbsp;gọn.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Solution 3: Chiến lược Khách hàng -->
+                <div class="solution-card group">
+                    <div class="solution-number">03</div>
+                    <div class="solution-content">
+                        <div class="mb-4 text-3xl icon-gold"><i class="fas fa-users"></i></div>
+                        <h4 class="text-white font-bold text-xl uppercase mb-3 group-hover:text-gold-metallic transition-colors">Chiến lược Khách hàng Toàn diện</h4>
+                        <!-- Sửa: khách hàng trung&nbsp;thành -->
+                        <p class="text-[#E0E0E0] text-sm leading-relaxed mb-2 text-justify">
+                            Chiến lược làm <strong class="text-gold-metallic">tăng số lượng khách hàng</strong> giúp doanh nghiệp phát triển bền vững và Chiến lược để thu hút, giữ và phát triển <strong class="text-gold-metallic">khách hàng trung&nbsp;thành</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Solution 4: Mở rộng Thị trường -->
+                <div class="solution-card group">
+                    <div class="solution-number">04</div>
+                    <div class="solution-content">
+                        <div class="mb-4 text-3xl icon-gold"><i class="fas fa-globe"></i></div>
+                        <h4 class="text-white font-bold text-xl uppercase mb-3 group-hover:text-gold-metallic transition-colors">Mở rộng Thị trường</h4>
+                        <!-- Sửa: chưa được chạm&nbsp;tới -->
+                        <p class="text-[#E0E0E0] text-sm leading-relaxed mb-2 text-justify">
+                            Bí quyết Đưa <strong class="text-gold-metallic">sản phẩm mới</strong> vào thị trường cũ và Đưa <strong class="text-gold-metallic">sản phẩm cũ</strong> vào thị trường mới để khai thác tiềm năng chưa được chạm&nbsp;tới.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Solution 5: Hệ thống Hóa Vận hành -->
+                <div class="solution-card group">
+                    <div class="solution-number">05</div>
+                    <div class="solution-content">
+                        <div class="mb-4 text-3xl icon-gold"><i class="fas fa-cogs"></i></div>
+                        <h4 class="text-white font-bold text-xl uppercase mb-3 group-hover:text-gold-metallic transition-colors">Hệ thống Hóa Vận hành</h4>
+                        <!-- Sửa: giám sát&nbsp;24/7 -->
+                        <p class="text-[#E0E0E0] text-sm leading-relaxed mb-2 text-justify">
+                            Xây dựng hệ thống giúp doanh nghiệp <strong class="text-gold-metallic">chạy mượt mà</strong> không cần bạn <strong class="text-gold-metallic">giám sát&nbsp;24/7</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Solution 6: Bí quyết Đội ngũ -->
+                <div class="solution-card group">
+                    <div class="solution-number">06</div>
+                    <div class="solution-content">
+                        <div class="mb-4 text-3xl icon-gold"><i class="fas fa-users-cog"></i></div>
+                        <h4 class="text-white font-bold text-xl uppercase mb-3 group-hover:text-gold-metallic transition-colors">Bí quyết Đội ngũ</h4>
+                        <!-- Sửa: công việc kinh&nbsp;doanh -->
+                        <p class="text-[#E0E0E0] text-sm leading-relaxed mb-2 text-justify">
+                            Bí quyết để tạo ra một <strong class="text-gold-metallic">đội ngũ kế thừa</strong> tự chủ, sẵn sàng gánh vác và phát triển công việc kinh&nbsp;doanh.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: OUTCOME -->
+    <section class="py-16 bg-[#000000] relative border-t border-white/5">
+        <div class="container mx-auto px-4 z-content">
+            <h2 class="text-2xl md:text-4xl font-black mb-10 text-center uppercase">
+                Sau 2 Ngày, <br class="md:hidden"> <span class="text-gold-metallic text-4xl">Bạn Sẽ Sở Hữu Gì?</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Outcome 1 -->
+                <div class="outcome-card p-8 rounded-2xl flex items-start group">
+                    <div class="flex-shrink-0 w-14 h-14 rounded-full bg-black border border-[#B38728] flex items-center justify-center mr-5 group-hover:border-[#FCF6BA] transition-all">
+                        <i class="fas fa-unlock-alt text-2xl icon-gold"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-xl mb-3 group-hover:text-gold-metallic transition-colors">SỰ GIẢI PHÓNG TUYỆT ĐỐI</h4>
+                        <!-- Sửa: bị động phản&nbsp;ứng -->
+                        <p class="text-[#E0E0E0] text-sm leading-relaxed text-justify">
+                            Giải phóng bản thân khỏi bẫy vận hành, thoát khỏi tình trạng "gà què ăn quẩn cối xay". Bạn trở thành người chủ động kiến tạo, không còn bị động phản&nbsp;ứng.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Outcome 2 -->
+                <div class="outcome-card p-8 rounded-2xl flex items-start group">
+                    <div class="flex-shrink-0 w-14 h-14 rounded-full bg-black border border-[#B38728] flex items-center justify-center mr-5 group-hover:border-[#FCF6BA] transition-all">
+                        <i class="fas fa-shield-alt text-2xl icon-gold"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-xl mb-3 group-hover:text-gold-metallic transition-colors">HỆ THỐNG BẤT BẠI</h4>
+                        <!-- Sửa: điều kiện thị&nbsp;trường -->
+                        <p class="text-[#E0E0E0] text-sm leading-relaxed text-justify">
+                            Sở hữu tấm bản đồ kinh doanh bài bản và công thức tăng trưởng rõ ràng. Biến doanh nghiệp thành <span class="text-white font-bold">cỗ máy in tiền bền vững</span> trong mọi điều kiện thị&nbsp;trường.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Outcome 3 -->
+                <div class="outcome-card p-8 rounded-2xl flex items-start group">
+                    <div class="flex-shrink-0 w-14 h-14 rounded-full bg-black border border-[#B38728] flex items-center justify-center mr-5 group-hover:border-[#FCF6BA] transition-all">
+                        <i class="fas fa-hourglass-half text-2xl icon-gold"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-xl mb-3 group-hover:text-gold-metallic transition-colors">GIÁ TRỊ KẾ THỪA LÂU DÀI</h4>
+                        <!-- Sửa: trong nhiều năm&nbsp;tới -->
+                        <p class="text-[#E0E0E0] text-sm leading-relaxed text-justify">
+                            Xây dựng thương hiệu có tầm nhìn và đội ngũ kế thừa có thể nhân bản, đảm bảo sự phát triển theo cấp số nhân trong nhiều năm&nbsp;tới.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Outcome 4 -->
+                <div class="outcome-card p-8 rounded-2xl flex items-start group">
+                    <div class="flex-shrink-0 w-14 h-14 rounded-full bg-black border border-[#B38728] flex items-center justify-center mr-5 group-hover:border-[#FCF6BA] transition-all">
+                        <i class="fas fa-network-wired text-2xl icon-gold"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-xl mb-3 group-hover:text-gold-metallic transition-colors">KẾT NỐI TINH HOA</h4>
+                        <!-- Sửa: những người chiến&nbsp;thắng -->
+                        <p class="text-[#E0E0E0] text-sm leading-relaxed text-justify">
+                            Được cọ xát, học hỏi từ những doanh nhân đã đột phá nhờ áp dụng chính các chiến lược này. Môi trường dành cho những người chiến&nbsp;thắng.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER: CTA LINK GOOGLE FORM -->
+    <footer id="dang-ky" class="py-16 bg-[#050505] relative overflow-hidden">
+        <!-- Intense Glow effect with Gold Colors -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[120%] h-[500px] bg-[#BF953F]/10 blur-[100px] pointer-events-none rounded-t-full"></div>
+
+        <div class="container mx-auto px-4 relative z-content text-center">
+            <h2 class="text-3xl md:text-5xl font-black text-white uppercase mb-6 leading-tight">
+                Đừng Tiếp Tục Đánh Đổi <br>
+                <span class="text-gold-metallic">Sức Khỏe & Thời Gian!</span>
+            </h2>
+            <!-- Sửa: sẽ bị bỏ&nbsp;lại -->
+            <p class="text-[#E0E0E0] text-base md:text-lg mb-10 max-w-3xl mx-auto font-light">
+                Đây là thời điểm của sự <strong class="text-white text-xl font-bold">ĐẦU TƯ KHẨN CẤP</strong> vào chiến lược. <br>
+                Thị trường không chờ bạn sẵn sàng. Doanh nghiệp trì hoãn sẽ bị bỏ&nbsp;lại.
+            </p>
+
+            <!-- Event Info -->
+            <div class="flex flex-col sm:flex-row justify-center gap-4 text-sm font-bold text-[#E0E0E0] mb-8">
+                <div class="border-gold-metallic flex items-center justify-center bg-[#1A1A1A] px-6 py-3 rounded-lg transition-colors">
+                    <i class="far fa-calendar-alt icon-gold mr-2 text-lg"></i> 08 – 09/01/2026
+                </div>
+                <div class="border-gold-metallic flex items-center justify-center bg-[#1A1A1A] px-6 py-3 rounded-lg transition-colors">
+                    <i class="fas fa-map-marker-alt icon-gold mr-2 text-lg"></i> Hà Nội
+                </div>
+            </div>
+
+            <!-- BUTTON CTA -->
+            <div class="mt-8">
+                <a href="https://forms.gle/33omsLBLouF4M7DJ7" target="_blank" class="inline-flex items-center justify-center btn-gold-metallic px-12 py-6 rounded-full text-lg md:text-2xl w-full md:w-auto transform hover:-translate-y-1 shadow-[0_0_40px_rgba(191,149,63,0.3)] animate-pulse">
+                    ĐĂNG KÝ NGAY <i class="fas fa-external-link-alt ml-3"></i>
+                </a>
+                <!-- Sửa: nhà lãnh đạo cam&nbsp;kết -->
+                <p class="text-xs text-gray-500 italic mt-6">*Số lượng vé ưu đãi có hạn cho nhà lãnh đạo cam&nbsp;kết.</p>
+            </div>
+
+            <div class="mt-12 text-gray-600 text-xs tracking-wider">
+                &copy; 2026 Trại Huấn Luyện Kinh Doanh Đột Phá. Bản quyền thuộc về EduBoss.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
